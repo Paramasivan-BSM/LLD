@@ -5,6 +5,8 @@ import com.bsm.restaurant.utillities.Jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class DbOperation {
 
@@ -36,6 +38,39 @@ public class DbOperation {
 
 
 
+    }
+
+    public  boolean findUser(User e){
+
+        try {
+            PreparedStatement ps =  conn.prepareStatement("select * from user where  name=? AND password = ?");
+
+            ps.setString(1,e.username());
+            ps.setInt(2,e.password());
+
+             ResultSet rs =  ps.executeQuery();
+
+            if (rs.next()){
+                IO.print("User Found");
+
+                IO.print(rs.getString("name"));
+                IO.println(rs.getInt("password"));
+
+                return  true;
+
+            }
+
+
+
+
+
+
+
+
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex);
+        }
+        return false;
     }
 
 }

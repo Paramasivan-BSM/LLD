@@ -28,6 +28,16 @@ void main() {
             break;
         case 2:
             IO.println("Sign In...");
+
+
+
+            if ( Auth.signIn()){
+                IO.println("Home..");
+            }
+            else{
+                IO.println("Login Failled");
+            }
+
             break;
     }
 

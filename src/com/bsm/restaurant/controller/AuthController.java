@@ -36,5 +36,19 @@ public class AuthController {
 
     }
 
+    public  boolean signIn(){
+
+        IO.println("UserName");
+        String name = scr.next();
+        scr.nextLine();
+        IO.println("Password");
+        int password = scr.nextInt();
+
+
+        return authService.logIn(new User(name,password));
+
+    }
+
+
 
 }

@@ -21,5 +21,15 @@ DBO.save(e);
 
 
 
+
+
+    }
+
+    public boolean logIn(User e){
+
+      boolean authStatus =   DBO.findUser(e);
+
+      return  authStatus;
+
     }
 }
