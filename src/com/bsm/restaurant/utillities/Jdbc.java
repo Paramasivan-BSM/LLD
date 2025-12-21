@@ -1,4 +1,4 @@
-package utillities;
+package com.bsm.restaurant.utillities;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -7,7 +7,6 @@ public class Jdbc {
 
     private static Connection con = null;
 
-    private Jdbc() {}
 
     public static Connection getConnection() {
 
